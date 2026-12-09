@@ -1,0 +1,156 @@
+[
+ {
+  "short": "Shi et al. 2023",
+  "title": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+  "venue": "ICML 2023 (arXiv:2302.00093)",
+  "url": "https://ar5iv.labs.arxiv.org/html/2302.00093",
+  "topic": 1,
+  "setup": "Grade-school math problems (GSM-IC) with one irrelevant sentence inserted into the problem text, OpenAI code-davinci-002 and text-davinci-003, exact-answer scoring, no retrieval.",
+  "finding": "code-davinci-002 with chain-of-thought fell from 95.0 accuracy on the clean base problems to 72.4 micro accuracy on GSM-IC, and the paper says fewer than 30% of base problems are consistently solved after adding distractors.",
+  "compare": "Our control, unrelated passages, did not raise wrong claims above the question alone; it cut them from 0.183 to 0.118. The setups differ sharply. Shi’s distractor sits inside a math problem and plausibly relates to it, while our unrelated passages come from a different domain and sit beside the question, so models could set them aside.",
+  "relation": "disagrees"
+ },
+ {
+  "short": "Cuconasu et al. 2024",
+  "title": "The Power of Noise: Redefining Retrieval for RAG Systems",
+  "venue": "SIGIR 2024 (arXiv:2401.14887)",
+  "url": "https://arxiv.org/abs/2401.14887",
+  "topic": 1,
+  "setup": "NQ-open questions over a 2018 Wikipedia corpus, four small open models (Llama2-7B, Falcon-7B, Phi-2, MPT-7B, 4-bit), exact-answer accuracy; prompts mixed gold, retrieved, related-but-non-answering, and random documents.",
+  "finding": "Adding random documents to retrieved ones raised accuracy by up to 0.07 (+35%, Llama2 with 4 retrieved documents), while related-but-non-answering documents cut accuracy, by up to 0.24 (-25%) from a single distractor and by more than 0.38 (-67%) in some cases.",
+  "compare": "The closest match to our control. Unrelated text did not hurt and went with fewer errors, as our unrelated passages (0.118 wrong claims per answer) came in below the question alone (0.183). Their models are 2-7B open models on short Wikipedia answers, not frontier models on real forum questions, and they report accuracy rather than wrong-claim counts.",
+  "relation": "agrees"
+ },
+ {
+  "short": "Yoran et al. 2023",
+  "title": "Making Retrieval-Augmented Language Models Robust to Irrelevant Context",
+  "venue": "arXiv:2310.01558 (2023; ICLR 2024 not verified)",
+  "url": "https://arxiv.org/abs/2310.01558",
+  "topic": 1,
+  "setup": "Five open-domain QA benchmarks, including multi-hop, with retrieved passages that are sometimes irrelevant; open models fine-tuned on mixed relevant and irrelevant contexts; answer accuracy.",
+  "finding": "The authors report that retrieval augmentation can sometimes lower accuracy, worst in multi-hop questions where misuse of irrelevant evidence cascades, and that even 1,000 training examples make a model robust to irrelevant contexts.",
+  "compare": "Our pooled results show no arm where context made models worse than the question alone, so we see none of the harm they describe. Their harm sits in retrieved passages that look relevant (the counterpart of our retrieved passages) and multi-hop questions; our forum questions are mostly single-issue, and our models are frontier models, which may already have the robustness their fine-tuning adds.",
+  "relation": "partly agrees"
+ },
+ {
+  "short": "Wu et al. 2024",
+  "title": "How Easily do Irrelevant Inputs Skew the Responses of Large Language Models?",
+  "venue": "COLM 2024 (arXiv:2404.03302)",
+  "url": "https://arxiv.org/abs/2404.03302",
+  "topic": 1,
+  "setup": "Constructed irrelevant passages graded from semantically unrelated to partially related to related, inserted into QA prompts for several LLMs.",
+  "finding": "The authors find that current LLMs still struggle to tell apart highly semantically related information and are easily misled by it, while unrelated material is less misleading (specific per-model figures not verified).",
+  "compare": "This explains why our unrelated passages, taken from a different domain, did little harm, since they sit at the ‘unrelated’ end of Wu’s scale. It also predicts that an on-topic passage that does not answer the question would be a harder control, so our 0.03 gap between the right passages and unrelated ones likely understates how much a near-miss passage could hurt.",
+  "relation": "agrees"
+ },
+ {
+  "short": "Joren et al. 2025",
+  "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+  "venue": "ICLR 2025 (arXiv:2411.06037)",
+  "url": "https://arxiv.org/html/2411.06037v3",
+  "topic": 2,
+  "setup": "QA datasets including Musique and HotPotQA with retrieved context, models including Gemini 1.5 Pro, GPT-4o, Claude 3.5 Sonnet, Gemma and Mistral; an LLM autorater labels context sufficient or not.",
+  "finding": "With RAG, abstention fell sharply. Claude 3.5 Sonnet abstained on 84.1% of questions without RAG and 52% with it, and Gemini 1.5 Pro dropped from 100% to 18.6%. Large models often answered wrongly instead of abstaining when the context was insufficient.",
+  "compare": "Context made their models answer more and abstain less; with our unrelated passages, context that did not cover the question made models say so and answer shorter. Our deep research report raised must-say coverage to 43%, consistent with their point that context raises answering, but our wrong claims fell with context rather than rising. That difference may be the frontier models of 2026 abstaining better than 2024 models.",
+  "relation": "partly agrees"
+ },
+ {
+  "short": "Mallen et al. 2023",
+  "title": "When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories",
+  "venue": "ACL 2023 (arXiv:2212.10511)",
+  "url": "https://ar5iv.labs.arxiv.org/html/2212.10511",
+  "topic": 2,
+  "setup": "PopQA, 14k synthetic entity questions from Wikidata stratified by entity popularity, 10 models and 4 retrieval methods, exact-answer accuracy.",
+  "finding": "Retrieval helps most on less popular entities and can hurt large models on popular ones; on about 10% of questions retrieval made the model answer wrongly a question it could otherwise answer. Adaptive retrieval reached 46.5% accuracy with GPT-3 davinci-003, 5.3 points above any non-adaptive method.",
+  "compare": "Matches our per-model split. Context helped the models that were weak alone (the two Gemini models, at 0.38 and 0.34 wrong claims per answer) and did little for GPT-6.2 Sol, already near 0.04 alone. Our questions are all newer than the models, so by design they are long-tail, and we would expect retrieval to help more broadly than on PopQA’s popular entities.",
+  "relation": "agrees"
+ },
+ {
+  "short": "Vu et al. 2023",
+  "title": "FreshLLMs: Refreshing Large Language Models with Search Engine Augmentation",
+  "venue": "arXiv:2310.03214 (2023)",
+  "url": "https://arxiv.org/html/2310.03214v2",
+  "topic": 3,
+  "setup": "FreshQA, hand-written questions including fast-changing and false-premise ones, GPT-3.5 and GPT-4 with search-engine results placed in the prompt (FreshPrompt), human-rated strict and relaxed accuracy.",
+  "finding": "FreshPrompt raised GPT-4 from 28.6% to 75.6% strict accuracy and from 46.4% to 77.8% relaxed; the paper states absolute gains of 47% and 31.4%. Perplexity scored 52.2% strict and 66.2% relaxed, and the 14-point gap was attributed to hallucination.",
+  "compare": "Same direction as our web search and retrieved-passage arms on post-cutoff questions, with far larger gains. They score accuracy on questions with one current answer, while we count wrong claims on open forum questions where much of the answer does not depend on recent facts. Their finding that a commercial search product hallucinated more than search results placed in the prompt fits our model’s-own-search arm (0.112) trailing retrieved passages (0.088).",
+  "relation": "agrees"
+ },
+ {
+  "short": "OpenAI 2025 system cards",
+  "title": "OpenAI o3 and o4-mini System Card; ChatGPT Agent System Card (SimpleQA tables)",
+  "venue": "OpenAI system cards, April and July 2025",
+  "url": "https://deploymentsafety.openai.com/chatgpt-agent/user-confirmations",
+  "topic": 3,
+  "setup": "SimpleQA, short fact-seeking questions with one answer, graded for accuracy and hallucination rate; same model o3 reported without browsing (o3 card) and with browsing (agent card).",
+  "finding": "o3 scored 0.49 accuracy and 0.51 hallucination rate in the o3 card, whose figures the agent card says reflected performance without browsing; with browsing, o3 scored 0.954 accuracy and 0.046 hallucination rate.",
+  "compare": "Browsing cut o3’s SimpleQA hallucination rate about tenfold, far more than the model’s own web search cut wrong claims in our study (0.183 to 0.112). SimpleQA questions are built so the answer is a findable fact, and its ’hallucination’ is any wrong attempted answer, while our forum questions need judgment and our wrong claims are pre-written must-not-say points. Our Claude Opus result, no gain from its own search, has no counterpart here.",
+  "relation": "partly agrees"
+ },
+ {
+  "short": "Walters et al. 2026",
+  "title": "Retrieved but Not Read: Understanding Why Search-Augmented LLMs Fail to Use Available Evidence",
+  "venue": "arXiv:2610.21731 (October 2026)",
+  "url": "https://arxiv.org/html/2610.21731",
+  "topic": 3,
+  "setup": "Post-cutoff temporal facts; one proprietary model (GPT-5.6 Luna) under deployed web search and six open-weight configurations under frozen retrieval with the same ten results; claim checks for accuracy, staleness, and citation faithfulness.",
+  "finding": "Closed-book claim accuracy was 45.7% to 58.4% for open models and 55.7% for Luna; with search it rose to 77.2% to 93.8% and 97.5%. Models answering from snippets without opening the page had 6.4% stale answers and 6.4% unfaithful citations, against 1.3% and 2.3% when they opened and cited the page.",
+  "compare": "The nearest design to ours, with post-cutoff questions, closed book against search, and several model families. It suggests why our retrieved passages in the prompt did better on average than the models’ own web search. Putting the page in the prompt cut stale endorsements from 14 of 50 to 0 of 50 for gemma-4-31b. Their questions are synthetic changed facts, not forum questions.",
+  "relation": "agrees"
+ },
+ {
+  "short": "Du et al. 2025",
+  "title": "DeepResearch Bench: A Comprehensive Benchmark for Deep Research Agents",
+  "venue": "arXiv:2506.11763 (2025; listed as ICLR 2026 poster)",
+  "url": "https://arxiv.org/html/2506.11763",
+  "topic": 4,
+  "setup": "100 PhD-level research tasks across 22 fields written by experts; deep research agents’ reports scored by the FACT framework, an LLM check of whether each cited page supports the statement.",
+  "finding": "Citation accuracy was 90.24% for Perplexity Deep Research, 81.44% for Gemini-2.5-Pro Deep Research, and 77.96% for OpenAI Deep Research, with 31.26, 111.21, and 40.79 effective citations per task.",
+  "compare": "Measures whether a report’s statements match its own sources, not whether the answer given after reading the report is right. It does support our use of a Perplexity report in the deep research report arm. Perplexity’s deep research report had the highest citation accuracy of the three, though at a 2025 vintage.",
+  "relation": "different measure"
+ },
+ {
+  "short": "Venkit et al. 2025",
+  "title": "DeepTRACE: Auditing Deep Research AI Systems for Tracking Reliability Across Citations and Evidence",
+  "venue": "arXiv:2509.04499 (2025)",
+  "url": "https://arxiv.org/html/2509.04499v1",
+  "topic": 4,
+  "setup": "303 debate and expert questions run through 9 generative search and deep research systems; GPT-5 splits answers into statements and an LLM judge checks each against the cited pages (r = 0.62 with human labels).",
+  "finding": "Unsupported-statement rates for deep research modes ranged from 12.5% (GPT-5) to 97.5% (Perplexity), against 23.1% to 47.0% for plain generative search engines, and the abstract reports citation accuracy of 40-80% across systems.",
+  "compare": "A caution against trusting a Perplexity report blindly. Its deep research mode had the highest unsupported rate in this audit, yet our deep-research-report arm (Perplexity sonar-deep-research) gave the fewest wrong claims (0.076). Both can hold, because a statement unsupported by its own cited source is not necessarily wrong, and this audit and DeepResearch Bench disagree about Perplexity (97.5% unsupported against 90.24% citation accuracy).",
+  "relation": "different measure"
+ },
+ {
+  "short": "Onweller et al. 2026",
+  "title": "Cited but Not Verified: Parsing and Evaluating Source Attribution in LLM Deep Research Agents",
+  "venue": "arXiv:2605.06635 (May 2026)",
+  "url": "https://arxiv.org/html/2605.06635",
+  "topic": 4,
+  "setup": "130 research queries from DeepResearch Bench and BrowseComp, 14 LLMs from OpenAI, Anthropic, Google and open models, with a search-depth ablation from 2 to 150 tool calls on GPT-5.4 and Claude Opus 4.6.",
+  "finding": "Fact Check accuracy fell from 79% to 17% for GPT-5.4 and from 80% to 58% for Claude Opus 4.6 as tool calls rose from 2 to 150, while link validity and relevant content stayed above 92%.",
+  "compare": "A warning for the report arm, not a contradiction. They find that more searching lowers the factual accuracy of the report itself, while we find a deep research report helps the downstream answer most. Their study has no zero-search baseline, so it cannot say whether search beats no search, as our three context arms do.",
+  "relation": "different measure"
+ },
+ {
+  "short": "Wei et al. 2024",
+  "title": "Long-form factuality in large language models (LongFact and SAFE)",
+  "venue": "NeurIPS 2024 (arXiv:2403.18802)",
+  "url": "https://arxiv.org/abs/2403.18802",
+  "topic": 5,
+  "setup": "LongFact long-form prompts; SAFE splits a long answer into facts (building on FActScore’s atomic-fact method, Min et al., EMNLP 2023) and checks each with Google Search via an LLM; scored as an F1 of supported facts against a target count.",
+  "finding": "SAFE agreed with crowdsourced annotators on 72% of about 16k facts and won 76% of 100 sampled disagreements, at more than 20 times lower cost. The authors extend F1 to balance the share of supported facts (precision) with the number of facts provided (recall).",
+  "compare": "Speaks to our caveat on unrelated passages. A wrong-claims count is a precision measure, and shorter answers that say ’the passages don’t cover this’ score well on it; our must-say coverage (22% for E against 23% alone) plays the recall role that their F1 adds. We check pre-written must-not-say points rather than every claim, so we miss wrong claims the keys did not anticipate.",
+  "relation": "different measure"
+ },
+ {
+  "short": "Panickssery et al. 2024",
+  "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+  "venue": "NeurIPS 2024 (arXiv:2404.13076)",
+  "url": "https://arxiv.org/abs/2404.13076",
+  "topic": 5,
+  "setup": "Two summarization tasks; GPT-3.5 Turbo, GPT-4 and Llama 2 rate their own and others’ summaries; self-recognition tested out of the box and after fine-tuning.",
+  "finding": "Models rated their own summaries higher than humans judged warranted, and the authors found a linear correlation between self-recognition ability and the strength of self-preference after fine-tuning (specific per-model gap not verified).",
+  "compare": "Supports our design choice that both judges come from labs other than the answering model’s, and that a wrong claim needs both judges to agree. Their task is summary quality, not fact checking, so the size of the bias for our must-not-say checks is unknown.",
+  "relation": "agrees"
+ }
+]
