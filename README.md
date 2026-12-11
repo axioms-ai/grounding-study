@@ -63,6 +63,7 @@ Running the paid stages again needs your own Anthropic, OpenAI, Google, Perplexi
 - The question text is copied word for word from public forum posts, and each question links to its thread. The passages and reports quote public web pages.
 - Some passages, reports and answers contain example tokens and email addresses copied from public documentation pages. None is ours, and none is a working credential.
 - `reports.json` flags 86 reports with `cites_source_thread`, and `results.json` repeats that count. A later check that matched thread URLs more loosely found 104 reports citing the question's own forum thread, and the write-up uses 104. The flag in the data is left as the study recorded it.
+- `results-extra.json` key `without_reports_citing_thread` repeats the coverage and wrong-claim comparisons against answering alone on the 214 questions whose report does not carry that flag. It was added after a review of the write-up, from the same files, with no new API calls.
 - `verdicts.json` holds 18,000 verdicts. 65 failed because the judge returned a must-not-say list of the wrong length (`ok` is false), so those 65 answers have one judge and are left out of the two-judge counts.
 - `vendor/common.py` is the API helper shared with our earlier Agent Grounding Study, copied unchanged. In this copy `gs_common.py` imports it from `vendor/`.
 
