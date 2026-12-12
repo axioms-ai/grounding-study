@@ -118,6 +118,12 @@ def main():
     out["group_gaps"] = {f"{x}|{y}": {arm: gap(x, y, arm) for arm in ("B", "C", "D")} for x, y in pairs}
     out["per_question_spread"] = {arm: {"better": sum(v < 0 for v in dd), "same": sum(v == 0 for v in dd), "worse": sum(v > 0 for v in dd)}
                                   for arm in ("B", "C", "D", "E") for dd in [list(diffs(rows, arm, "A", sel, MODELS).values())]}
+    # Sensitivity (added after publication review): coverage and wrong claims against answering alone, without the
+    # questions whose report cites the source forum thread (the reports.json flag, 86 reports; a looser URL match finds 104)
+    noleak = [q for q in sel if not reps[q]["cites_source_thread"]]
+    out["without_reports_citing_thread"] = {"questions": len(noleak),
+                                            "vs_alone": {arm: {"coverage": boot(diffs(rows, arm, "A", noleak, MODELS, "coverage"), rng),
+                                                               "wrong": boot(diffs(rows, arm, "A", noleak, MODELS), rng)} for arm in ("B", "C", "D")}}
     save("results-extra.json", out)
     print(json.dumps({k: out[k] for k in ("table", "per_judge", "per_judge_C_vs_E", "words", "cues", "keys", "reports", "retrieval", "arm_B", "via", "spend", "spend_total", "cost_per_answer", "dates", "types")}, indent=0, default=str)[:9000])
 
