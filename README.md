@@ -2,7 +2,7 @@
 
 What kinds of context help AI give better, more accurate answers? We gave six AI models 300 real shopping, tech and business questions, posted on public forums after the models' training cutoffs, and had each model answer every question five ways. This repository holds every file behind that study, so anyone can check every number and run the same method again.
 
-- **The write-up:** link added on publication
+- **The write-up:** https://axioms.ai/research/grounding-study/
 - **Author:** Karen Spinner, Head of Applied AI Research, Axioms.ai
 - **Run date:** December 3, 2026 (questions posted September 1 to December 3, 2026)
 - **Design of record:** `DESIGN.md`, which also lists every change made while building. It updates the plan filed on November 20 at https://osf.io/6gyqb.
