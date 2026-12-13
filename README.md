@@ -1,6 +1,6 @@
 # Grounding Study: data, scripts and the design
 
-What kinds of context help AI give better, more accurate answers? We gave six AI models 300 real shopping, tech and business questions, posted on public forums after the models' training cutoffs, and had each model answer every question five ways. This repository holds every file behind that study, so anyone can check every number and run the same method again.
+What kinds of context help AI give better, more accurate answers? We gave six AI models 300 real shopping, tech and business questions, posted on public forums, 297 of them after the models' training cutoffs, and had each model answer every question five ways. This repository holds every file behind that study, so anyone can check every number and run the same method again.
 
 - **The write-up:** https://axioms.ai/research/grounding-study/
 - **Author:** Karen Spinner, Head of Applied AI Research, Axioms.ai
@@ -13,7 +13,7 @@ What kinds of context help AI give better, more accurate answers? We gave six AI
 |---|---|
 | The question alone | Only the forum question and a 250-word answer limit |
 | The model's own web search | The question and each lab's live web search tool, with an instruction to search before answering |
-| Retrieved web passages | Up to 6 unedited passages (at most 1,500 words) that Exa extracted from the top web results, with the question's own forum thread removed |
+| Retrieved web passages | Up to 6 unedited passages (at most 1,500 words) that Exa extracted from the top web results, with the question's own forum thread filtered out by URL (about 12 passage sets still included it) |
 | A deep research report | One Perplexity sonar-deep-research report per question (low effort), written from the question alone; every model got the same report |
 | Unrelated passages (control) | The retrieved passages of a question from a different domain, trimmed to within 10 percent of this question's passage length |
 
@@ -34,7 +34,7 @@ GPT-6.1 Terra and Gemini 4 Argon each wrote an answer key with live web search, 
 | `data/answers.json` | All 9,000 answers, keyed `question|model|arm`, with token usage, cost, searches made, and stop reason |
 | `data/verdicts.json` | All 18,000 judge verdicts, keyed `question|model|arm|judge`, with the per-point marks and the judge's note. Verdicts with an error are the single-judge exclusions |
 | `data/spend.jsonl` | One line per paid call or batch, for every stage of the study |
-| `data/results.json`, `data/results-extra.json` | Every figure in the write-up, built by `count.py` and `analysis_extra.py` |
+| `data/results.json`, `data/results-extra.json` | The core figures: each setup's results and its comparison with answering alone, built by `count.py` and `analysis_extra.py` |
 | `data/literature.json` | Our notes on the published studies the write-up compares with |
 | `DESIGN.md` | The design of record and the list of changes made while building |
 | `collect.py`, `classify.py`, `draw.py` | Finding forum questions, classifying them, and the seeded draw |
