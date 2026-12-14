@@ -5,6 +5,7 @@ What kinds of context help AI give better, more accurate answers? We gave six AI
 - **The write-up:** https://axioms.ai/research/grounding-study/
 - **Author:** Karen Spinner, Head of Applied AI Research, Axioms.ai
 - **Run date:** December 3, 2026 (questions posted September 1 to December 3, 2026)
+- **Summary for AI assistants:** `grounding-study-for-ai.md`, every finding with its figures, caveats and source file. Paste it into an AI chat or give an agent its link before asking about the study.
 - **Design of record:** `DESIGN.md`, which also lists every change made while building. It updates the plan filed on November 20 at https://osf.io/6gyqb.
 
 ## What we tested
@@ -36,6 +37,7 @@ GPT-6.1 Terra and Gemini 4 Argon each wrote an answer key with live web search, 
 | `data/spend.jsonl` | One line per paid call or batch, for every stage of the study |
 | `data/results.json`, `data/results-extra.json` | The core figures: each setup's results and its comparison with answering alone, built by `count.py` and `analysis_extra.py` |
 | `data/literature.json` | Our notes on the published studies the write-up compares with |
+| `grounding-study-for-ai.md` | The findings written for AI assistants, with their standings, limits and the steps to check them |
 | `DESIGN.md` | The design of record and the list of changes made while building |
 | `collect.py`, `classify.py`, `draw.py` | Finding forum questions, classifying them, and the seeded draw |
 | `keys.py` | Writing and merging the answer keys |
