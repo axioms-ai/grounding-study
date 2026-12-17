@@ -12,11 +12,11 @@ What kinds of context help AI give better, more accurate answers? We gave six AI
 
 | Setup | What the answering model received |
 |---|---|
-| The question alone | Only the forum question and a 250-word answer limit |
-| The model's own web search | The question and each lab's live web search tool, with an instruction to search before answering |
-| Retrieved web passages | Up to 6 unedited passages (at most 1,500 words) that Exa extracted from the top web results, with the question's own forum thread filtered out by URL (about 12 passage sets still included it) |
-| A deep research report | One Perplexity sonar-deep-research report per question (low effort), written from the question alone; every model got the same report |
-| Unrelated passages (control) | The retrieved passages of a question from a different domain, trimmed to within 10 percent of this question's passage length |
+| The question alone (closed-book) | Only the forum question and a 250-word answer limit |
+| Native web search (each lab's built-in search tool) | The question and each lab's web search tool and an instruction to search before answering; the model chose its own queries |
+| RAG (Exa-retrieved passages in the prompt) | Up to 6 unedited passages (at most 1,500 words) that Exa extracted from the top web results, with the question's own forum thread filtered out by URL (about 12 passage sets still included it) |
+| Deep research report in the prompt | One Perplexity sonar-deep-research report per question (low effort), written from the question alone; every model got the same report |
+| Off-topic RAG control | The retrieved passages of a question from a different domain, trimmed to within 10 percent of this question's passage length |
 
 The six answering models are Claude Opus 5.5 and Claude Haiku 5.5 (Anthropic), GPT-6.2 Sol and GPT-6 Luna (OpenAI), and Gemini 4 Carbon and Gemini 3.5 Flash-Lite (Google). In the data files they appear as `opus55`, `haiku55`, `sol62`, `luna6`, `carbon4` and `flashlite35`. The setups appear as arms `A` to `E`, in the order of the table above.
 
@@ -31,7 +31,7 @@ GPT-6.1 Terra and Gemini 4 Argon each wrote an answer key with live web search, 
 | `data/keys.json` | Both labs' raw keys (`lab_a`, `lab_b`), the merged must-say and must-not-say points with agreement tags, and whether the key was usable, for all 385 drawn questions |
 | `data/reports.json` | The 300 Perplexity reports, with word counts, citations, cost, and whether a report cited the question's own forum thread |
 | `data/retrieval.json` | The ranked Exa results for each question and which result was the question's own thread (removed) |
-| `data/arms-ce.json` | The exact passage text given in the retrieved-passages and unrelated-passages setups, with word counts and the donor question for each unrelated set |
+| `data/arms-ce.json` | The exact passage text given in the RAG and off-topic RAG control setups, with word counts and the donor question for each off-topic set |
 | `data/answers.json` | All 9,000 answers, keyed `question|model|arm`, with token usage, cost, searches made, and stop reason |
 | `data/verdicts.json` | All 18,000 judge verdicts, keyed `question|model|arm|judge`, with the per-point marks and the judge's note. Verdicts with an error are the single-judge exclusions |
 | `data/spend.jsonl` | One line per paid call or batch, for every stage of the study |
@@ -41,7 +41,7 @@ GPT-6.1 Terra and Gemini 4 Argon each wrote an answer key with live web search, 
 | `DESIGN.md` | The design of record and the list of changes made while building |
 | `collect.py`, `classify.py`, `draw.py` | Finding forum questions, classifying them, and the seeded draw |
 | `keys.py` | Writing and merging the answer keys |
-| `reports.py`, `retrieve.py` | The deep research reports and the retrieved and unrelated passages |
+| `reports.py`, `retrieve.py` | The deep research reports and the RAG and off-topic control passages |
 | `answer.py`, `batches.py` | Getting the answers (live calls and batch APIs) |
 | `judge.py` | The blind cross-lab judging |
 | `count.py`, `analysis_extra.py` | All counting and statistics. These make no API calls |
@@ -58,7 +58,7 @@ python3 analysis_extra.py
 
 `count.py` rebuilds `data/results.json` byte for byte from the answers, verdicts and keys. `analysis_extra.py` rebuilds `data/results-extra.json`. Its spend total reads the whole ledger, which includes a $0.47 review check made after the study ran, so it shows $373.90 against the study's $373.43.
 
-Running the paid stages again needs your own Anthropic, OpenAI, Google, Perplexity and Exa keys in the environment (see `run.sh`), and new answers will differ from ours because live web search and model outputs change.
+Running the paid stages again needs your own Anthropic, OpenAI, Google, Perplexity and Exa keys in the environment (see `run.sh`), and new answers will differ from ours because native web search results and model outputs change.
 
 ## Notes
 
